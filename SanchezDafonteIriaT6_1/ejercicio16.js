@@ -6,13 +6,13 @@ const saludo = document.getElementById("saludo");
     const cookies = document.cookie.split('; ');
     const cookie = cookies.find((c) => c.startsWith("nombre="));
     if(cookie){
-        let nombreSinEspacios = cookies.split("=");
-        saludo.textContent = "Hola de nuevo, " + decodeURIComponent(nombreSinEspacios);
+        let nombreSinEspacios = decodeURIComponent(cookie.replace("nombre=", ""));
+        saludo.textContent = "Hola de nuevo, " + nombreSinEspacios;
     }
 
 
 botonGuardar.addEventListener("click", ()=>{
-    nombreSinEspacios = nombre.value.trim();
+    let nombreSinEspacios = nombre.value.trim();
    
     if(nombreSinEspacios=== null || nombreSinEspacios === ""){
 
