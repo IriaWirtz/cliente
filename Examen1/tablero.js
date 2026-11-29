@@ -22,6 +22,21 @@ function crearTablero(col, filas) {
 
 }
 
+function comprobarCasillas(movimientos, tablero){
+    const res = [];
+    const casillas = tablero.flat()//convierte arrays bidimiensionales en arrays unidimensionales para las comparaciones, si no se hace no los compara bien
+     for (let i = 0; i < movimientos.length; i++) {
+        if (casillas.includes(movimientos[i])) {
+            res.push(movimientos[i]);
+        }
+    }
+
+    return res;
+
+
+
+}
+
 
 
 function colocarCaballo(posicion, tablero) {
@@ -39,6 +54,7 @@ function colocarCaballo(posicion, tablero) {
       else {for (let i = 0; i < tablero.length; i++) {
         
         if(abecedario[i] == letra){
+
             let letraMover1 = abecedario[i-2];//dos letras a la izq
             let letraMover2 = abecedario[i+2];//dos letras a la drc
             let numeroMover1 = numero-2; //dos numeros abajo
@@ -56,9 +72,9 @@ function colocarCaballo(posicion, tablero) {
 
             const movimientos = [pos1, pos2, pos5, pos7, pos6, pos8, pos3, pos4]; //estan desordenados para que las letras esten en orden alfabetico
 
+            const res = comprobarCasillas(movimientos, tablero);
 
-
-            return movimientos;
+            return res;
         }
 
     }
@@ -75,7 +91,7 @@ const tablero = crearTablero(8,8);
 
 console.log(tablero);
 
-const caballo = colocarCaballo('e4', tablero);
+const caballo = colocarCaballo('g4', tablero);
 
 console.log(caballo);
 
