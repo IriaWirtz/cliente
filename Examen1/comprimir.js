@@ -1,7 +1,7 @@
 
 const MapaCadenas = new Map();
 function comprimirString(cadena){
-    let cadenaComprimida = "";
+    let cadenaComprimida = null;
       const MapaLetras = new Map();
 
     for (let i = 0; i < cadena.length; i++) {
@@ -11,6 +11,7 @@ function comprimirString(cadena){
 
         else if(cadena.charAt(i) === cadena.charAt(i+1))
             {MapaLetras.set(cadena.charAt(i), 1);
+                cadenaComprimida ="";
             cadenaComprimida+=cadena.charAt(i);
             }
         
