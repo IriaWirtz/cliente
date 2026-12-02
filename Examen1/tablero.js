@@ -70,9 +70,9 @@ function colocarCaballo(posicion, tablero) {
             const pos8=abecedario[i+1] + numeroMover2;
 
 
-            const movimientos = [pos1, pos2, pos5, pos7, pos6, pos8, pos3, pos4]; //estan desordenados para que las letras esten en orden alfabetico
+            const movimientos = [pos1, pos2, pos3, pos4, pos5, pos6, pos7, pos8];
 
-            const res = comprobarCasillas(movimientos, tablero);
+            const res = comprobarCasillas(movimientos.sort(), tablero);
 
             return res;
         }
