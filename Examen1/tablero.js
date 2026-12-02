@@ -22,30 +22,79 @@ function crearTablero(col, filas) {
 
 }
 
-
-function colocarCaballo(posicion, tablero) {
-
-    const numero = posicion.splice(1) ;
-    const letra = posicion.charAt(0) ;
-
-   let flag = false;
-
-     const abecedario = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"];
-
-    for (let i = 0; i < tablero[1].length; i++) {
-
-        if(abecedario[i] == letra){
-            flag=true;
+function comprobarCasillas(movimientos, tablero){
+    const res = [];
+    const casillas = tablero.flat()//convierte arrays bidimiensionales en arrays unidimensionales para las comparaciones, si no se hace no los compara bien
+     for (let i = 0; i < movimientos.length; i++) {
+        if (casillas.includes(movimientos[i])) {
+            res.push(movimientos[i]);
         }
-        
     }
 
-     if (!(numero <= tablero.length) || !flag) {
-            return "Fuera de rango";
-        }
+    return res;
+
 
 
 }
+
+
+
+function colocarCaballo(posicion, tablero) {
+
+    const letra = posicion.charAt(0);
+    const numero = Number(posicion.slice(1));
+
+     const abecedario = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"];
+
+
+     if (numero > tablero[0].length || numero < 1) {
+            return "Fuera de rango";
+        }
+
+      else {for (let i = 0; i < tablero.length; i++) {
+        
+        if(abecedario[i] == letra){
+
+            let letraMover1 = abecedario[i-2];//dos letras a la izq
+            let letraMover2 = abecedario[i+2];//dos letras a la drc
+            let numeroMover1 = numero-2; //dos numeros abajo
+            let numeroMover2 = numero+2; //dos numeros arriba
+
+            const pos1 = letraMover1 + (numero-1);// -1  y +1 para el movimiento en L en cada caso
+            const pos2 = letraMover1 + (numero+1);
+            const pos3 = letraMover2 + (numero-1);
+            const pos4 = letraMover2 + (numero+1);
+            const pos5=abecedario[i-1] + numeroMover1;
+            const pos6=abecedario[i+1] + numeroMover1;
+            const pos7=abecedario[i-1] + numeroMover2;
+            const pos8=abecedario[i+1] + numeroMover2;
+
+
+            const movimientos = [pos1, pos2, pos3, pos4, pos5, pos6, pos7, pos8];
+
+            const res = comprobarCasillas(movimientos.sort(), tablero);
+
+            return res;
+        }
+
+    }
+
+        
+    }
+    return "Fuera de rango";   
+
+
+}
+
+
+const tablero = crearTablero(8,8);
+
+console.log(tablero);
+
+const caballo = colocarCaballo('g4', tablero);
+
+console.log(caballo);
+
 
 
 
