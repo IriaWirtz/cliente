@@ -61,7 +61,7 @@ function analizarDecimo(decimoString) {
 
 }
 
-function comprobarDecimo(primerPremio, ...decimos) {
+function comprobarDecimos(primerPremio, ...decimos) {
     const res = [];
     if (decimos.length < 1) {
         return "Error";
